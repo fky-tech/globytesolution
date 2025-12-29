@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOBYTE - IT and Business Consulting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'PT Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .text-body {
+            color: #84949A;
+        }
+
+        .text-heading {
+            color: #2F3A46;
+        }
+
+        .bg-teal-gradient {
+            background: linear-gradient(135deg, #f0fdfb 0%, #e0f2f1 100%);
+        }
+
+        /* Buttons as per Image 3 */
+        .btn-hero-primary {
+            background: linear-gradient(180deg, #81A1A1 0%, #2F3A46 100%);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(47, 58, 70, 0.2);
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(47, 58, 70, 0.3);
+        }
+
+        .btn-hero-secondary {
+            border: 1px solid #39A991;
+            color: #39A991;
+            background: rgba(232, 243, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(232, 243, 241, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .hero-blob {
+            position: absolute;
+            background: #D4F5EF;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.4;
+            border-radius: 50%;
+        }
+
+        .btn-general-primary {
+            background: linear-gradient(135deg, #82ABA6 0%, #3F4F58 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-general-primary:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.1);
+        }
+
+        .hero-floating-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #39A991;
+            border-radius: 4px;
+        }
+
+        /* Flip Card Base Styles */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 400px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            /* Force hardware acceleration and prevent blur */
+            -webkit-font-smoothing: antialiased;
+            will-change: transform;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Responsive Flip Card Height */
+        @media (max-width: 768px) {
+            .flip-card {
+                height: 480px;
+                /* More room for mobile text */
+            }
+
+            .flip-card-front,
+            .flip-card-back {
+                padding: 1.5rem;
+                /* Slightly less padding on mobile to give text room */
+            }
+
+            .flip-card p {
+                font-size: 0.95rem !important;
+                /* Scoped override for all card text */
+                line-height: 1.5 !important;
+            }
+        }
+
+        /* Hero Text & Colors */
+        .color-dark {
+            color: #2F3A46;
+        }
+
+        .color-light-teal {
+            color: #A6C9C4;
+        }
+
+        .color-primary-teal {
+            color: #39A991;
+        }
+
+        .bg-tile-grey {
+            background-color: #F1F6F5;
+        }
+
+        .bg-tile-cyan {
+            background-color: #F6FBF9;
+        }
+
+        .btn-card {
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            /* Crisp text fix */
+            transform: translateZ(0);
+        }
+
+        .flip-card-front {
+            background-color: white;
+            border: 1px solid #f1f5f9;
+        }
+
+        .flip-card-back {
+            background-color: #F8FAFB;
+            color: #2F3A46;
+            transform: rotateY(180deg) translateZ(0);
+            text-align: left;
+            align-items: center;
+            /* Center horizontally for back as well if needed, or keep flex-start? User image 3 in previous turn showed centered? Wait, user turn 4 summary said back replicated from Image 3. */
+            justify-content: flex-start;
+            border: 1px solid #f1f5f9;
+        }
+
+        /* Form Customization */
+        .contact-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            font-size: 14px;
+            color: #2F3A46;
+            transition: all 0.3s;
+        }
+
+        .contact-input:focus {
+            outline: none;
+            border-color: #39A991;
+            box-shadow: 0 0 0 3px rgba(57, 169, 145, 0.1);
+        }
+
+        .contact-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #2F3A46;
+        }
+
+        .form-input {
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            transition: border-color 0.2s;
+            color: #2F3A46;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #39A991;
+            box-shadow: 0 0 0 3px rgba(57, 169, 145, 0.1);
+        }
+
+        /* Mobile Menu Animation */
+        #mobileMenu.active #menuBackdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #mobileMenu.active #menuContent {
+            transform: translateX(0);
+        }
+
+        #mobileMenu.active .mobile-link,
+        #mobileMenu.active #menuFooter {
+            opacity: 1;
+            transform: translate(0);
+        }
+
+        /* Nav Hover Underline Effect */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background-color: #39A991;
+            transition: width 0.3s ease-in-out;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Readability Enhancements */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.2rem !important;
+            }
+
+            h2 {
+                font-size: 2.4rem !important;
+                line-height: 1.2 !important;
+            }
+
+            p {
+                font-size: 1.1rem !important;
+                line-height: 1.7 !important;
+            }
+
+            .text-\[\#84949A\] {
+                color: #576871 !important;
+            }
+
+            /* Higher contrast for mobile */
+            .inline-flex span {
+                font-size: 0.85rem !important;
+            }
+
+            .text-sm {
+                font-size: 0.95rem !important;
+            }
+
+            .text-xs {
+                font-size: 0.85rem !important;
+                letter-spacing: 0.05em !important;
+            }
+
+            .lg\:px-8 {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+
+            /* Ensure padding isn't too large on some mid-size mobiles */
+            .text-\[\#B0BCC1\] {
+                color: #788891 !important;
+            }
+
+            /* Improve feedback text visibility */
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 flex items-center justify-center">
+                    <img src="https://www.svgrepo.com/show/447209/globe.svg" class="w-8 h-8 opacity-80" alt="Logo">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-xl tracking-tight leading-none text-[#2F3A46]">GLOBYTE</span>
+                    <span class="text-[9px] text-[#39A991] font-bold uppercase tracking-widest mt-0.5">IT and Business
+                        Consulting</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#" class="nav-link text-sm font-medium text-[#2F3A46] hover:text-[#39A991] transition">Home</a>
+                <a href="#services"
+                    class="nav-link text-sm font-medium text-[#2F3A46] hover:text-[#39A991] transition">Services</a>
+                <a href="#about"
+                    class="nav-link text-sm font-medium text-[#2F3A46] hover:text-[#39A991] transition">About</a>
+                <a href="#team"
+                    class="nav-link text-sm font-medium text-[#2F3A46] hover:text-[#39A991] transition">Team</a>
+                <a href="#contact" class="btn-general-primary text-sm px-7 py-2.5 rounded-lg font-bold shadow-sm">Get
+                    Started</a>
+            </div>
+            <button id="menuTrigger" class="md:hidden text-[#2F3A46] active:scale-95 transition-transform">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay (Redesigned) -->
+    <div id="mobileMenu" class="fixed inset-0 z-[100] md:hidden pointer-events-none">
+        <div id="menuBackdrop"
+            class="absolute inset-0 bg-[#2F3A46]/40 backdrop-blur-md opacity-0 transition-opacity duration-500"></div>
+        <div id="menuContent"
+            class="absolute top-0 right-0 w-full max-w-sm h-full bg-white shadow-2xl translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] flex flex-col p-10 pointer-events-auto">
+            <button id="menuClose"
+                class="self-end mb-16 text-[#2F3A46] hover:rotate-90 transition-transform duration-300">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <nav class="flex flex-col space-y-8">
+                <a href="#"
+                    class="mobile-link text-3xl font-bold text-[#2F3A46] opacity-0 translate-x-10 transition-all duration-500 delay-100">Home</a>
+                <a href="#services"
+                    class="mobile-link text-3xl font-bold text-[#2F3A46] opacity-0 translate-x-10 transition-all duration-500 delay-200">Services</a>
+                <a href="#about"
+                    class="mobile-link text-3xl font-bold text-[#2F3A46] opacity-0 translate-x-10 transition-all duration-500 delay-300">About</a>
+                <a href="#team"
+                    class="mobile-link text-3xl font-bold text-[#2F3A46] opacity-0 translate-x-10 transition-all duration-500 delay-400">Team</a>
+                <a href="#contact"
+                    class="mobile-link btn-general-primary text-white text-xl px-8 py-4 rounded-xl font-bold text-center opacity-0 translate-x-10 transition-all duration-500 delay-500 shadow-lg mt-4">Get
+                    Started</a>
+            </nav>
+            <div class="mt-auto pt-10 border-t border-slate-100 opacity-0 translate-y-10 transition-all duration-500 delay-600"
+                id="menuFooter">
+                <p class="text-xs font-bold text-[#B0BCC1] uppercase tracking-widest mb-4">Connect With Us</p>
+                <div class="flex gap-4">
+                    <a href="#"
+                        class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-[#2F3A46]"><i
+                            data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="#"
+                        class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-[#2F3A46]"><i
+                            data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section (Styles as per Images 1-4) -->
+    <section class="relative pt-24 pb-16 lg:pt-[126px] lg:pb-24 overflow-hidden bg-[#ECF5F4]">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+            <!-- Left Part (Mobile Centered) -->
+            <div class="z-10 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-[#E0F3EF] rounded-full mb-8">
+                    <span class="text-[#39A991] font-bold text-xs">Innovate. Transform. Succeed.</span>
+                </div>
+                <h1
+                    class="text-5xl md:text-7xl lg:text-[60px] font-normal leading-[1.05] mb-8 text-[#2F3A46] tracking-tight">
+                    Driving <span class="text-[#A6C9C4]">Digital</span><br>
+                    <span class="text-[#39A991]">Transformation</span> for<br>
+                    Your Business
+                </h1>
+                <p
+                    class="text-[17px] md:text-[19px] mb-12 leading-relaxed max-w-xl mx-auto lg:mx-0 text-[#84949A] opacity-80 text-center lg:text-left">
+                    Globyte is an IT and business consulting firm dedicated to helping organizations modernize their
+                    technology, strengthen cybersecurity, streamline operations, and achieve sustainable growth. We
+                    deliver a full suite of services designed to align IT infrastructure with business strategy, driving
+                    efficiency, resilience, and long-term success.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-16">
+                    <a href="#services"
+                        class="btn-hero-primary px-10 py-4 btn-card text-[15px] w-full sm:w-auto">Explore Services</a>
+                    <a href="#products"
+                        class="btn-hero-secondary px-10 py-4 btn-card text-[15px] border-slate-300 w-full sm:w-auto">Explore
+                        Products</a>
+                    <a href="#contact"
+                        class="btn-hero-secondary px-10 py-4 btn-card text-[15px] border-slate-300 w-full sm:w-auto">Schedule
+                        a Consultation</a>
+                </div>
+                <!-- Feature List (Mobile Centered) -->
+                <div
+                    class="flex flex-wrap justify-center lg:justify-start gap-8 lg:gap-10 text-[#84949A] font-normal text-[15px]">
+                    <div class="flex items-center gap-2">
+                        <div class="w-5 h-5 bg-[#39A991] rounded-full flex items-center justify-center">
+                            <i data-lucide="check" class="text-white w-3 h-3"></i>
+                        </div>
+                        Cloud Solutions
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-5 h-5 bg-[#39A991] rounded-full flex items-center justify-center">
+                            <i data-lucide="check" class="text-white w-3 h-3"></i>
+                        </div>
+                        AI/ML Integration
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-5 h-5 bg-[#39A991] rounded-full flex items-center justify-center">
+                            <i data-lucide="check" class="text-white w-3 h-3"></i>
+                        </div>
+                        Cybersecurity
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Part (Elevated Service Card) -->
+            <div class="relative lg:ml-12 z-10 w-full max-w-[540px] mx-auto lg:-translate-y-24 mt-12 lg:mt-10">
+                <div
+                    class="bg-white p-8 lg:p-10 rounded-[40px] shadow-[0_40px_80px_rgba(0,0,0,0.06)] relative border border-white/50">
+                    <div class="grid grid-cols-2 gap-6 mb-12">
+                        <!-- Tiles Column 1 -->
+                        <div class="space-y-6">
+                            <div class="bg-[#F1F6F5] p-6 rounded-[28px] flex flex-col items-center text-center">
+                                <div class="w-14 h-14 bg-[#DCE7E5] rounded-full flex items-center justify-center mb-4">
+                                    <i data-lucide="cloud" class="text-[#8DA9A6] w-7 h-7"></i>
+                                </div>
+                                <span class="font-bold text-sm text-[#2F3A46]">Cloud Migration</span>
+                            </div>
+                            <div
+                                class="bg-[#F6FBF9] p-6 rounded-[28px] flex flex-col items-center text-center translate-y-6">
+                                <div class="w-14 h-14 bg-[#E0F3EF] rounded-full flex items-center justify-center mb-4">
+                                    <i data-lucide="shield" class="text-[#39A991] w-7 h-7"></i>
+                                </div>
+                                <span class="font-bold text-sm text-[#2F3A46]">Security</span>
+                            </div>
+                        </div>
+                        <!-- Tiles Column 2 (Offset Grid) -->
+                        <div class="space-y-6 translate-y-6">
+                            <div
+                                class="bg-[#F1F6F5] p-6 rounded-[28px] flex flex-col items-center text-center -translate-y-8">
+                                <div class="w-14 h-14 bg-[#DCE7E5] rounded-full flex items-center justify-center mb-4">
+                                    <i data-lucide="bar-chart-3" class="text-[#8DA9A6] w-7 h-7"></i>
+                                </div>
+                                <span class="font-bold text-sm text-[#2F3A46]">Analytics</span>
+                            </div>
+                            <div class="bg-[#F6FBF9] p-6 rounded-[28px] flex flex-col items-center text-center">
+                                <div class="w-14 h-14 bg-[#E0F3EF] rounded-full flex items-center justify-center mb-4">
+                                    <i data-lucide="settings" class="text-[#39A991] w-7 h-7"></i>
+                                </div>
+                                <span class="font-bold text-sm text-[#2F3A46]">Automation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-8 border-t border-slate-100 flex justify-between items-end gap-10">
+                        <div class="text-[13px] text-[#84949A] leading-relaxed max-w-[280px]">
+                            <p class="font-bold text-[#B0BCC1] mb-1 uppercase tracking-widest text-[10px]">Building
+                                partnerships</p>
+                            <p>Delivering measurable outcomes in cloud, security, and analytics.</p>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <div class="text-[28px]  text-[#2F3A46] leading-none mb-1">80+</div>
+                            <div class="text-[10px] uppercase font-bold tracking-widest text-[#B0BCC1]">Years Experience
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Backdrop Shapes -->
+                <div
+                    class="absolute -top-10 -left-10 w-40 h-40 bg-[#D4F5EF] rounded-[48px] -rotate-12 -z-10 opacity-60">
+                </div>
+                <div
+                    class="absolute -bottom-10 -right-10 w-40 h-40 bg-[#39A991] rounded-[48px] rotate-12 -z-10 opacity-20">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 lg:py-24 bg-[#F8FAFC]">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-[#39A991] font-bold tracking-widest uppercase text-xs">Innovation Hub</span>
+                <h2 class="text-4xl font-normal mt-4 mb-6 text-[#2F3A46]">Our Premium Products</h2>
+                <p class="text-[17px] text-[#84949A] leading-relaxed">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div
+                    class="group bg-white p-8 rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,0,0,0.02)] border border-white transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.08)] hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-[#39A991]/5 rounded-full -mr-16 -mt-16 transition-transform duration-700 group-hover:scale-150">
+                    </div>
+                    <div class="relative">
+                        <div class="flex justify-between items-start mb-8">
+                            <div
+                                class="w-16 h-16 bg-[#F1F6F5] rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-[#39A991] transition-colors duration-500">
+                                <i data-lucide="cloud-lightning"
+                                    class="text-[#39A991] group-hover:text-white transition-colors duration-500"></i>
+                            </div>
+                            <span
+                                class="px-3 py-1 bg-[#E0F3EF] text-[#39A991] text-[10px] font-bold rounded-full uppercase tracking-wider">Enterprise</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-[#2F3A46]">Lorem ipsum</h3>
+                        <p class="text-[#84949A] text-[15px] leading-relaxed mb-8 text-justify md:text-left">Lorem ipsum
+                            dolor sit amet,
+                            consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                            laboris nisi ut aliquip.</p>
+                        <div class="pt-8 border-t border-slate-50 flex items-center justify-between">
+                            <span class="text-[12px] font-bold text-[#39A991] uppercase tracking-[0.2em]">Explore</span>
+                            <div
+                                class="w-10 h-10 rounded-full bg-[#1A232E] flex items-center justify-center text-white scale-0 group-hover:scale-100 transition-transform duration-500">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div
+                    class="group bg-white p-8 rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,0,0,0.02)] border border-white transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.08)] hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-[#39A991]/5 rounded-full -mr-16 -mt-16 transition-transform duration-700 group-hover:scale-150">
+                    </div>
+                    <div class="relative">
+                        <div class="flex justify-between items-start mb-8">
+                            <div
+                                class="w-16 h-16 bg-[#F1F6F5] rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-[#39A991] transition-colors duration-500">
+                                <i data-lucide="shield-check"
+                                    class="text-[#39A991] group-hover:text-white transition-colors duration-500"></i>
+                            </div>
+                            <span
+                                class="px-3 py-1 bg-[#A6C9C4]/20 text-[#2F3A46] text-[10px] font-bold rounded-full uppercase tracking-wider">Secure</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-[#2F3A46]">Lorem ipsum</h3>
+                        <p class="text-[#84949A] text-[15px] leading-relaxed mb-8 text-justify md:text-left">Lorem ipsum
+                            dolor sit amet,
+                            consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                            laboris nisi ut aliquip.</p>
+                        <div class="pt-8 border-t border-slate-50 flex items-center justify-between">
+                            <span class="text-[12px] font-bold text-[#39A991] uppercase tracking-[0.2em]">Explore</span>
+                            <div
+                                class="w-10 h-10 rounded-full bg-[#1A232E] flex items-center justify-center text-white scale-0 group-hover:scale-100 transition-transform duration-500">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div
+                    class="group bg-white p-8 rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,0,0,0.02)] border border-white transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.08)] hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-[#39A991]/5 rounded-full -mr-16 -mt-16 transition-transform duration-700 group-hover:scale-150">
+                    </div>
+                    <div class="relative">
+                        <div class="flex justify-between items-start mb-8">
+                            <div
+                                class="w-16 h-16 bg-[#F1F6F5] rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-[#39A991] transition-colors duration-500">
+                                <i data-lucide="bar-chart-horizontal"
+                                    class="text-[#39A991] group-hover:text-white transition-colors duration-500"></i>
+                            </div>
+                            <span
+                                class="px-3 py-1 bg-[#39A991]/10 text-[#39A991] text-[10px] font-bold rounded-full uppercase tracking-wider">Analytics</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-[#2F3A46]">Lorem ipsum</h3>
+                        <p class="text-[#84949A] text-[15px] leading-relaxed mb-8 text-justify md:text-left">Lorem ipsum
+                            dolor sit amet,
+                            consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                            laboris nisi ut aliquip.</p>
+                        <div class="pt-8 border-t border-slate-50 flex items-center justify-between">
+                            <span class="text-[12px] font-bold text-[#39A991] uppercase tracking-[0.2em]">Explore</span>
+                            <div
+                                class="w-10 h-10 rounded-full bg-[#1A232E] flex items-center justify-center text-white scale-0 group-hover:scale-100 transition-transform duration-500">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 lg:py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-[#7AA8A1] font-semibold tracking-[0.1em] uppercase text-base">Our Services</span>
+                <h2 class="text-[36px] font-normal mt-2 mb-4 text-[#2F3A46] leading-tight">Solutions for Digital
+                    Transformation</h2>
+                <p class="text-[18px] text-[#84949A] leading-relaxed">We provide specialized services to ensure your
+                    business thrives in today's landscape.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div
+                    class="bg-white p-10 rounded-[2.5rem] border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-[#F1F6F5] rounded-full flex items-center justify-center mb-8">
+                        <i data-lucide="map" class="text-[#8DA9A6] w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-[20px] font-bold mb-4 text-[#2F3A46]">IT Strategy & Planning</h3>
+                    <p class="text-[15px] leading-relaxed text-[#84949A] text-justify md:text-left">Collaborate with
+                        clients to design a strategic
+                        technology roadmap that aligns with business goals, enabling digital transformation and
+                        sustainable growth.</p>
+                </div>
+                <!-- Card 2 -->
+                <div
+                    class="bg-white p-10 rounded-[2.5rem] border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-[#E0F3EF] rounded-full flex items-center justify-center mb-8">
+                        <i data-lucide="puzzle" class="text-[#39A991] w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-[20px] font-bold mb-4 text-[#2F3A46]">Systems Integration</h3>
+                    <p class="text-[15px] leading-relaxed text-[#84949A] text-justify md:text-left">Facilitate the
+                        seamless integration of
+                        software, hardware, and network systems to streamline workflows and enhance organizational
+                        efficiency.</p>
+                </div>
+                <!-- Card 3 -->
+                <div
+                    class="bg-white p-10 rounded-[2.5rem] border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-[#F1F6F5] rounded-full flex items-center justify-center mb-8">
+                        <i data-lucide="shield" class="text-[#39A991] w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-[20px] font-bold mb-4 text-[#2F3A46]">Cybersecurity Services</h3>
+                    <p class="text-[15px] leading-relaxed text-[#84949A] text-justify md:text-left">Conduct
+                        comprehensive risk assessments and
+                        implement robust security measures to safeguard client data and systems against threats.</p>
+                </div>
+                <!-- Card 4 -->
+                <div
+                    class="bg-white p-10 rounded-[2.5rem] border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-[#E0F3EF] rounded-full flex items-center justify-center mb-8">
+                        <i data-lucide="cloud" class="text-[#39A991] w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-[20px] font-bold mb-4 text-[#2F3A46]">Cloud Computing Solutions</h3>
+                    <p class="text-[15px] leading-relaxed text-[#84949A]">Enable efficient cloud migration and manage
+                        infrastructure across major platforms to optimize cost, scalability, and performance.</p>
+                </div>
+                <!-- Card 5 -->
+                <div
+                    class="bg-white p-10 rounded-[2.5rem] border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-[#F1F6F5] rounded-full flex items-center justify-center mb-8">
+                        <i data-lucide="headphones" class="text-[#8DA9A6] w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-[20px] font-bold mb-4 text-[#2F3A46]">Managed IT Services</h3>
+                    <p class="text-[15px] leading-relaxed text-[#84949A]">Provide proactive network monitoring, system
+                        maintenance, and helpdesk support to ensure continuous and reliable business operations.</p>
+                </div>
+                <!-- Card 6 -->
+                <div
+                    class="bg-white p-10 rounded-[2.5rem] border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-[#E0F3EF] rounded-full flex items-center justify-center mb-8">
+                        <i data-lucide="code" class="text-[#39A991] w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-[20px] font-bold mb-4 text-[#2F3A46]">Software Development</h3>
+                    <p class="text-[15px] leading-relaxed text-[#84949A]">Design and develop customized applications
+                        tailored to meet each client's unique business challenges, goals, and operational requirements.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us (Image Refinement) -->
+    <section id="about" class="py-16 lg:py-24 bg-[#F8FAFB]">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div class="text-center md:text-left">
+                <span class="text-[#39A991] font-bold tracking-widest uppercase text-xs">Why Choose Us</span>
+                <h2 class="text-4xl font-bold mt-4 mb-8 leading-tight text-[#2F3A46] text-center md:text-left">Expertise
+                    That Drives Results</h2>
+                <p class="text-[17px] text-[#84949A] mb-12 leading-relaxed text-justify md:text-left">
+                    Globyte delivers innovative IT and business consulting solutions through a collaborative team of
+                    cloud-certified architects, UI/UX designers, full-stack developers, and strategic partners. With a
+                    dynamic pipeline of interns and specialized external consultants, we provide organizations with the
+                    agility and expertise to solve complex challenges, optimize performance, and drive sustainable
+                    growth.
+                </p>
+
+                <div class="space-y-8">
+                    <!-- Strategic Approach -->
+                    <div class="flex gap-6 items-center">
+                        <div class="w-12 h-12 bg-[#E6F4F1] rounded-xl flex-shrink-0 flex items-center justify-center">
+                            <i data-lucide="target" class="text-[#39A991] w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-[#2F3A46]">Strategic Approach</h4>
+                            <p class="text-[#84949A] text-[15px] mt-1">Practical tech roadmaps that align with business
+                                goals and drive measurable outcomes.</p>
+                        </div>
+                    </div>
+                    <!-- End-to-End Delivery -->
+                    <div class="flex gap-6 items-center">
+                        <div class="w-12 h-12 bg-[#D4F5EF] rounded-xl flex-shrink-0 flex items-center justify-center">
+                            <i data-lucide="rocket" class="text-[#39A991] w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-[#2F3A46]">End-to-End Delivery</h4>
+                            <p class="text-[#84949A] text-[15px] mt-1">Comprehensive implementation and support for
+                                critical initiatives from conception to completion.</p>
+                        </div>
+                    </div>
+                    <!-- Sustainable Solutions -->
+                    <div class="flex gap-6 items-center">
+                        <div class="w-12 h-12 bg-[#E6F4F1] rounded-xl flex-shrink-0 flex items-center justify-center">
+                            <i data-lucide="leaf" class="text-[#39A991] w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg text-[#2F3A46]">Sustainable Solutions</h4>
+                            <p class="text-[#84949A] text-[15px] mt-1">Maintainable solutions and operational excellence
+                                that stand the test of time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Card (Centered Vertically) -->
+            <div
+                class="bg-white p-8 lg:p-10 rounded-[2.5rem] shadow-[0_30px_60px_rgba(0,0,0,0.05)] border border-slate-50 relative overflow-hidden">
+                <div class="grid grid-cols-3 gap-6 mb-8 border-b border-slate-50 pb-8">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-[#2F3A46]">15+</div>
+                        <div class="text-[10px] uppercase tracking-widest text-[#B0BCC1] font-bold mt-1">Years
+                            Experience</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-[#2F3A46]">5+</div>
+                        <div class="text-[10px] uppercase tracking-widest text-[#B0BCC1] font-bold mt-1">Industry
+                            Specializations</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-[#2F3A46]">100%</div>
+                        <div class="text-[10px] uppercase tracking-widest text-[#B0BCC1] font-bold mt-1">Client Focused
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-[#2F3A46] mb-6">Our Expertise</h4>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-normal text-[#84949A]">Cloud Solutions</span>
+                            <span class="text-sm font-normal text-[#84949A]">95%</span>
+                        </div>
+                        <div class="progress-bar h-1.5 bg-slate-100">
+                            <div class="progress-fill bg-[#39A991]" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-normal text-[#84949A]">Cybersecurity</span>
+                            <span class="text-sm font-normal text-[#84949A]">92%</span>
+                        </div>
+                        <div class="progress-bar h-1.5 bg-slate-100">
+                            <div class="progress-fill bg-[#39A991]" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-normal text-[#84949A]">Data Analytics</span>
+                            <span class="text-sm font-normal text-[#84949A]">88%</span>
+                        </div>
+                        <div class="progress-bar h-1.5 bg-slate-100">
+                            <div class="progress-fill bg-[#39A991]" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-normal text-[#84949A]">Software Development</span>
+                            <span class="text-sm font-normal text-[#84949A]">90%</span>
+                        </div>
+                        <div class="progress-bar h-1.5 bg-slate-100">
+                            <div class="progress-fill bg-[#39A991]" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section (Image 0, 1, 2 Alignment) -->
+    <section id="team" class="py-16 lg:py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-[#39A991] font-bold tracking-widest uppercase text-xs">Our Team</span>
+                <h2 class="text-4xl font-normal mt-4 mb-6 text-[#2F3A46]">Meet Our Experts</h2>
+                <p class="text-[17px] text-[#84949A] leading-relaxed">
+                    Globyte delivers innovative IT and business consulting solutions through a collaborative team of
+                    cloud-certified architects, UI/UX designers, full-stack developers, and strategic partners.
+                    Supported by a dynamic network of interns and specialized consultants, we give organizations the
+                    expertise and agility to solve complex challenges, optimize performance, and drive sustainable
+                    growth.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Member 1: Hiruy -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div
+                                class="w-28 h-28 rounded-full p-2 border-2 border-[#39A991]/10 mb-8 overflow-hidden bg-slate-50 flex items-center justify-center">
+                                <img src="" alt="Hiruy Shita" class="w-full h-full rounded-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-[#2F3A46] mb-2">Hiruy Shita</h3>
+                            <p class="text-[#8DA9A6] text-sm font-medium mb-6">Principal Architect & Data Solutions Lead
+                            </p>
+                            <p class="text-xs text-[#84949A] leading-relaxed mb-8">A seasoned Project Lead and Architect
+                                with over 15 years of experience in end-to-end data solutions, specializing in data
+                                engineering, analytics, and AI/ML integration.</p>
+                            <div
+                                class="mt-auto flex items-center gap-2 text-[#B0BCC1] text-[10px] font-bold uppercase transition hover:text-[#39A991]">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Click for details
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-2xl font-bold text-[#2F3A46] mb-2">Hiruy Shita</h3>
+                            <p class="text-[#8DA9A6] text-sm mb-6 font-normal">Principal Architect & Data Solutions Lead
+                            </p>
+                            <p
+                                class="text-[14px] text-[#2F3A46] leading-relaxed mb-auto opacity-80 text-justify md:text-left">
+                                Hiruy brings over 15 years of experience in end-to-end data solutions, specializing in
+                                data engineering, analytics, and AI/ML integration. Expert in delivering large-scale
+                                data transformation for Fortune 500 companies.
+                            </p>
+                            <div class="flex gap-4 mt-8">
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 2: Ablante -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div
+                                class="w-28 h-28 rounded-full p-2 border-2 border-[#39A991]/10 mb-8 overflow-hidden bg-slate-50 flex items-center justify-center">
+                                <img src="" alt="Ablante Legesse" class="w-full h-full rounded-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-[#2F3A46] mb-2">Ablante Legesse</h3>
+                            <p class="text-[#8DA9A6] text-sm font-medium mb-6">Co-Team Leader</p>
+                            <p class="text-xs text-[#84949A] leading-relaxed mb-8">Dynamic Technical Leader and Data &
+                                AI Strategist with 18+ years of experience guiding Fortune 100 companies through
+                                large-scale data transformations.</p>
+                            <div
+                                class="mt-auto flex items-center gap-2 text-[#B0BCC1] text-[10px] font-bold uppercase transition hover:text-[#39A991]">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Click for details
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-2xl font-bold text-[#2F3A46] mb-2">Ablante Legesse</h3>
+                            <p class="text-[#84949A] text-sm mb-6">Co-Team Leader</p>
+                            <p
+                                class="text-[14px] text-[#2F3A46] leading-relaxed mb-auto opacity-80 text-justify md:text-left">
+                                Dynamic Technical Leader and Data & AI Strategist with 18+ years of experience guiding
+                                Fortune 100 companies through large-scale data transformations and strategic AI
+                                roadmaps.
+                            </p>
+                            <div class="flex gap-4 mt-8">
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 3: Michael -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div
+                                class="w-28 h-28 rounded-full p-2 border-2 border-[#39A991]/10 mb-8 overflow-hidden bg-slate-50 flex items-center justify-center">
+                                <img src="" alt="Michael Alemu" class="w-full h-full rounded-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-[#2F3A46] mb-2">Michael Alemu</h3>
+                            <p class="text-[#8DA9A6] text-sm font-medium mb-6">Tech Lead</p>
+                            <p class="text-xs text-[#84949A] leading-relaxed mb-8">Our Microsoft Shop Guru with over 10
+                                years of expertise in Microsoft SQL, Azure Cloud, Databricks, Data Analytics, and Data
+                                Engineering.</p>
+                            <div
+                                class="mt-auto flex items-center gap-2 text-[#B0BCC1] text-[10px] font-bold uppercase transition hover:text-[#39A991]">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Click for details
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-2xl font-bold text-[#2F3A46] mb-2">Michael Alemu</h3>
+                            <p class="text-[#84949A] text-sm mb-6">Tech Lead</p>
+                            <p
+                                class="text-[14px] text-[#2F3A46] leading-relaxed mb-auto opacity-80 text-justify md:text-left">
+                                Microsoft ecosystem specialist with a focus on big data and analytics. Over 10 years of
+                                hands-on experience in Azure stack, building scalable and reliable data architectures.
+                            </p>
+                            <div class="flex gap-4 mt-8">
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 4: Alex -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div
+                                class="w-28 h-28 rounded-full p-2 border-2 border-[#39A991]/10 mb-8 overflow-hidden bg-slate-50 flex items-center justify-center">
+                                <img src="" alt="Alex Belay" class="w-full h-full rounded-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-[#2F3A46] mb-2">Alex Belay</h3>
+                            <p class="text-[#8DA9A6] text-sm font-medium mb-6">Business Process Optimization Lead</p>
+                            <p class="text-xs text-[#84949A] leading-relaxed mb-8">Specializes in analyzing and
+                                optimizing business processes to enhance efficiency, reduce costs, and improve
+                                performance.</p>
+                            <div
+                                class="mt-auto flex items-center gap-2 text-[#B0BCC1] text-[10px] font-bold uppercase transition hover:text-[#39A991]">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Click for details
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-2xl font-bold text-[#2F3A46] mb-2">Alex Belay</h3>
+                            <p class="text-[#84949A] text-sm mb-6">Business Process Lead</p>
+                            <p
+                                class="text-[14px] text-[#2F3A46] leading-relaxed mb-auto opacity-80 text-justify md:text-left">
+                                Expert in Lean and Six Sigma methodologies, Alex has helped dozens of organizations
+                                streamline their operations and achieve significant ROI through process automation.
+                            </p>
+                            <div class="flex gap-4 mt-8">
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 5: Befkadu -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div
+                                class="w-28 h-28 rounded-full p-2 border-2 border-[#39A991]/10 mb-8 overflow-hidden bg-slate-50 flex items-center justify-center">
+                                <img src="" alt="Befkadu Gebru" class="w-full h-full rounded-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-[#2F3A46] mb-2">Befkadu Gebru</h3>
+                            <p class="text-[#8DA9A6] text-sm font-medium mb-6">Co-Tech Lead</p>
+                            <p class="text-xs text-[#84949A] leading-relaxed mb-8">A seasoned Cloud Engineer and DevOps
+                                Leader with 15+ years of experience modernizing infrastructure and driving operational
+                                excellence.</p>
+                            <div
+                                class="mt-auto flex items-center gap-2 text-[#B0BCC1] text-[10px] font-bold uppercase transition hover:text-[#39A991]">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Click for details
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-2xl font-bold text-[#2F3A46] mb-2">Befkadu Gebru</h3>
+                            <p class="text-[#84949A] text-sm mb-6">Co-Tech Lead</p>
+                            <p
+                                class="text-[14px] text-[#2F3A46] leading-relaxed mb-auto opacity-80 text-justify md:text-left">
+                                Infrastructure modernization specialist with deep expertise in multi-cloud strategies
+                                and CI/CD pipelines. Leading our DevOps initiatives with a focus on security and
+                                reliability.
+                            </p>
+                            <div class="flex gap-4 mt-8">
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 6: Interns -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div
+                                class="w-28 h-28 rounded-full p-2 border-2 border-[#39A991]/10 mb-8 overflow-hidden bg-slate-50 flex items-center justify-center">
+                                <i data-lucide="users" class="w-16 h-16 text-[#39A991]"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#2F3A46] mb-2">Interns & Associates</h3>
+                            <p class="text-[#8DA9A6] text-sm font-medium mb-6">Emerging Talent</p>
+                            <p class="text-xs text-[#84949A] leading-relaxed mb-8">Our team of dedicated interns brings
+                                fresh perspectives and enthusiasm to every project, supporting our core team in
+                                delivering exceptional results.</p>
+                            <div
+                                class="mt-auto flex items-center gap-2 text-[#B0BCC1] text-[10px] font-bold uppercase transition hover:text-[#39A991]">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Click for details
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-2xl font-bold text-[#2F3A46] mb-2">Interns & Associates</h3>
+                            <p class="text-[#84949A] text-sm mb-6">The Future of Tech</p>
+                            <p
+                                class="text-[14px] text-[#2F3A46] leading-relaxed mb-auto opacity-80 text-justify md:text-left">
+                                We take pride in mentoring the next generation of technologists. Our interns work
+                                side-by-side with senior architects on real-world projects, gaining invaluable industry
+                                experience.
+                            </p>
+                            <div class="flex gap-4 mt-8">
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#39A991]">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-[#1A232E] text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+                <div class="space-y-8">
+                    <div>
+                        <span
+                            class="text-white font-bold tracking-widest uppercase text-[10px] opacity-70 text-center md:text-left block">Get
+                            In
+                            Touch</span>
+                        <h2
+                            class="text-3xl lg:text-4xl font-bold mt-4 mb-5 text-white leading-tight text-center md:text-left">
+                            Let's Start a
+                            Conversation</h2>
+                        <p
+                            class="text-slate-400 text-base leading-relaxed max-w-lg text-center md:text-left mx-auto md:mx-0">
+                            Ready to transform your business with innovative technology solutions? Contact us today to
+                            schedule a consultation.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col items-center md:items-start text-center md:text-left space-y-6">
+                        <!-- Location -->
+                        <div class="flex flex-col md:flex-row items-center md:items-start gap-5">
+                            <div
+                                class="w-12 h-12 bg-[#121921] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="text-white w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Our Location</h4>
+                                <p class="text-slate-400 text-sm">Remote-first with team members across the United
+                                    States</p>
+                            </div>
+                        </div>
+                        <!-- Email -->
+                        <div class="flex flex-col md:flex-row items-center md:items-start gap-5">
+                            <div
+                                class="w-12 h-12 bg-[#121921] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="text-white w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Email Us</h4>
+                                <p class="text-slate-400 text-sm">globytesolution@gmail.com</p>
+                            </div>
+                        </div>
+                        <!-- Phone -->
+                        <div class="flex flex-col md:flex-row items-center md:items-start gap-5">
+                            <div
+                                class="w-12 h-12 bg-[#121921] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="text-white w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Call Us</h4>
+                                <p class="text-slate-400 text-sm">+1 (720) 280-3704</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-8 border-t border-white/5 flex flex-col items-center md:items-start">
+                        <p class="text-white font-bold uppercase tracking-widest text-[10px] mb-6 opacity-50">Follow Us
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#"
+                                class="w-11 h-11 bg-[#121921] rounded-full flex items-center justify-center transition hover:bg-[#39A991] group">
+                                <i data-lucide="linkedin"
+                                    class="w-5 h-5 text-white group-hover:scale-110 transition-transform"></i>
+                            </a>
+                            <a href="#"
+                                class="w-11 h-11 bg-[#121921] rounded-full flex items-center justify-center transition hover:bg-[#39A991] group">
+                                <i data-lucide="twitter"
+                                    class="w-5 h-5 text-white group-hover:scale-110 transition-transform"></i>
+                            </a>
+                            <a href="#"
+                                class="w-11 h-11 bg-[#121921] rounded-full flex items-center justify-center transition hover:bg-[#39A991] group">
+                                <i data-lucide="github"
+                                    class="w-5 h-5 text-white group-hover:scale-110 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Card -->
+                <div class="bg-white p-10 lg:p-12 rounded-[2rem] shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-8 text-[#2F3A46]">Send Us a Message</h3>
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="contact-label">First Name</label>
+                                <input type="text" placeholder="Your first name" class="contact-input">
+                            </div>
+                            <div>
+                                <label class="contact-label">Last Name</label>
+                                <input type="text" placeholder="Your last name" class="contact-input">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="contact-label">Email Address</label>
+                            <input type="email" placeholder="you@example.com" class="contact-input">
+                        </div>
+                        <div>
+                            <label class="contact-label">Company</label>
+                            <input type="text" placeholder="Your company name" class="contact-input">
+                        </div>
+                        <div>
+                            <label class="contact-label">Service of Interest</label>
+                            <select
+                                class="contact-input appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%232F3A46%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C/polyline%3E%3C/svg%3E')] bg-[length:20px] bg-[right_1rem_center] bg-no-repeat text-[#2F3A46]">
+                                <option>Select a service</option>
+                                <option>IT Strategy</option>
+                                <option>Cloud Migration</option>
+                                <option>Cybersecurity</option>
+                                <option>Software Development</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="contact-label">Message</label>
+                            <textarea rows="4" placeholder="Tell us about your project or requirements"
+                                class="contact-input resize-none"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-4 rounded-lg bg-[#536E74] text-white font-bold transition hover:bg-[#2F3A46]">Send
+                            Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Image Match) -->
+    <footer class="bg-[#2F3A46] pt-28 pb-10 text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-4 gap-12 mb-20">
+                <div class="lg:col-span-2 flex flex-col items-center md:items-start text-center md:text-left">
+                    <div class="flex items-center gap-2 mb-8">
+                        <img src="https://www.svgrepo.com/show/447209/globe.svg" class="w-8 h-8 opacity-80" alt="Logo">
+                        <span class="text-2xl font-bold tracking-tight">GLOBYTE</span>
+                    </div>
+                    <p class="text-white/90 text-[15px] leading-relaxed max-w-sm mb-10 text-justify md:text-left">
+                        Globyte is an IT and business consulting firm dedicated to helping organizations modernize their
+                        technology, strengthen cybersecurity, streamline operations, and achieve sustainable growth. We
+                        deliver a full suite of services designed to align IT infrastructure with business strategy,
+                        driving efficiency, resilience, and long-term success.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-[#39A991] rounded-full flex items-center justify-center transition hover:opacity-90"><i
+                                data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 bg-[#39A991] rounded-full flex items-center justify-center transition hover:opacity-90"><i
+                                data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 bg-[#39A991] rounded-full flex items-center justify-center transition hover:opacity-90"><i
+                                data-lucide="github" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <h4 class="text-white text-lg font-bold mb-8">Services</h4>
+                    <ul class="space-y-4 text-[15px] text-white/90">
+                        <li><a href="#" class="hover:text-[#39A991] transition">IT Strategy & Planning</a></li>
+                        <li><a href="#" class="hover:text-[#39A991] transition">Systems Integration</a></li>
+                        <li><a href="#" class="hover:text-[#39A991] transition">Cybersecurity Services</a></li>
+                        <li><a href="#" class="hover:text-[#39A991] transition">Cloud Computing</a></li>
+                        <li><a href="#" class="hover:text-[#39A991] transition">Managed IT Services</a></li>
+                        <li><a href="#" class="hover:text-[#39A991] transition">Software Development</a></li>
+                    </ul>
+                </div>
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <h4 class="text-white text-lg font-bold mb-8">Company</h4>
+                    <ul class="space-y-4 text-[15px] text-white/90">
+                        <li><a href="#" class="hover:text-[#39A991] transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-[#39A991] transition">Our Team</a></li>
+                        <li><a href="#" class="hover:text-[#39A991] transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[14px] text-white/80">© 2025 GLOBYTE. All rights reserved.</p>
+                <div class="flex gap-8 text-[14px] text-white/80">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll to Top (Positioned in Footer but Fixed) -->
+        <a href="#" id="scrollToTop"
+            class="hidden fixed bottom-10 right-10 w-12 h-12 bg-[#39A991] text-white rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-110 z-50">
+            <i data-lucide="chevron-up" class="w-6 h-6"></i>
+        </a>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const menuTrigger = document.getElementById('menuTrigger');
+        const menuClose = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuBackdrop = document.getElementById('menuBackdrop');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuTrigger.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            mobileMenu.classList.remove('pointer-events-none');
+            document.body.style.overflow = 'hidden';
+        });
+
+        const closeMenu = () => {
+            mobileMenu.classList.remove('active');
+            mobileMenu.classList.add('pointer-events-none');
+            document.body.style.overflow = '';
+        };
+
+        menuClose.addEventListener('click', closeMenu);
+        menuBackdrop.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // Scroll to Top Logic (Restored)
+        const scrollBtn = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollBtn.classList.remove('hidden');
+                scrollBtn.classList.add('flex');
+            } else {
+                scrollBtn.classList.add('hidden');
+                scrollBtn.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+
+</html>
